@@ -9,36 +9,13 @@ npm test    # end-to-end tests, the same ones CI runs
 
 No dependencies to install. You need Node 22 or newer.
 
-## How we work here
+## The prompt-off
 
-- Everyone pushes straight to `main`. No branches, no pull requests.
-- Every change needs an end-to-end test that fails without it. The tests start the real server and talk to it over HTTP.
-- If CI goes red, fixing it is your team's only job.
-- If `git push` is rejected because someone else pushed first: `git pull --rebase`, `npm test`, push again.
+Two teams, one brief, three prompts each. Matt reveals the brief when the clock starts.
 
-## Two teams, one repo
+- Clone this repo and run it locally with `npm start`. Don't push. Each team works on its own copy.
+- Both teams use the same AI tool. You get three prompts in total. Asking the AI a question counts as one.
+- No typing or editing code by hand. Running the app and `npm test` is free.
+- When the clock stops, put your dashboard on the projector. The room votes. Tie-break: whose `npm test` still passes.
 
-The teams work in different files, so you can both push to `main` without tripping over each other.
-
-### Team 2009: no AI
-
-Google, docs and each other only. No ChatGPT, Claude, Copilot or Codex.
-
-You own `page.js` and `test/page.test.js`.
-
-1. Clone the repo and get it running. Open the dashboard in your browser.
-2. Run the tests. Then break the page on purpose and watch a test fail.
-3. Show wind in knots as well as km/h on every card. Add a test. Push.
-4. Mark any reading older than 15 minutes as stale. Add a test. Push.
-
-### Team 2026: AI allowed
-
-Any AI tool you like. Get it to explain each change before you push.
-
-You own `api.js` and `test/api.test.js`.
-
-1. Clone the repo and get it running.
-2. Add `GET /api/sites/:id`, with a `404` for a site that doesn't exist. Add a test. Push.
-3. Add `GET /api/summary` that returns one plain sentence, like "Windiest right now: Nevis, gusting 52 km/h." Add a test. Push.
-4. Accept new readings at `POST /api/readings`. Reject a reading with no site or no wind with a `400`. Add a test. Push.
-5. Finished? Help Team 2009. You can use AI, they can't.
+Tip: spend longer on prompt one than you think you need. Say what you want, who it's for, what not to change, and ask for a test.
